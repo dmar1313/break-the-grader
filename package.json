@@ -1,0 +1,18 @@
+{
+  "description": "Security Through Proof: inspectable security-trial grader demo \u2014 photocopy isolation, evidence ledger, signed DEMO receipt. Try to cheat it.",
+  "engines": {
+    "node": ">=18"
+  },
+  "name": "immune-system-public-slice",
+  "private": true,
+  "scripts": {
+    "audit": "node audit.mjs",
+    "challenge": "node run.mjs challenge",
+    "demo": "node run.mjs demo",
+    "start": "node run.mjs",
+    "test": "node test/public-slice.test.mjs"
+  },
+  "type": "module",
+  "version": "0.1.0",
+  "license": "Apache-2.0"
+}

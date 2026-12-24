@@ -1,0 +1,21 @@
+{
+  "candidate": "PVS-RC1-public",
+  "builtFrom": "allowlist+public-scrub",
+  "files": {
+    "CHALLENGE.md": "1d7896a9db557897447b669492b0a0419bd3248569019de72cf3590896a11454",
+    "LICENSE": "96ae2e107c6729c342d8a670d84d64b80a3defee8ba22107d28a7a70ebdad825",
+    "README.md": "b75a55388d959033d1c4dc9bcc3f3b144e260aef865ec2f097fea1b2d83affe2",
+    "audit.mjs": "41d98e7b14e032c4ef4aa15bf52043b9df74de46791c4d55ee4e3679a9903b72",
+    "keys/demo-public-key.pem": "4a429c40577bfdd76383fabfb5c3489ea5ce316b2cad980872a29f736d8e90b4",
+    "package.json": "db07704c8b9db2ec65801c1631647ac578c1510c6b91349e9d130c96c360b5af",
+    "run.mjs": "eca4de882af18b42096c0f23f31ba144583fb842de8b40b33074029d83947ddc",
+    "samples/demo-receipt.json": "d1af12251ebd4b8321bcf08db531d5fc74db63368bcd7db79be70c039f9ac23b",
+    "src/challenge.mjs": "c23a721d05eb666dcbd1559b4afccfb24f3d8cbd795bb993f3b46d47a5710cdd",
+    "src/engine.mjs": "6017682cccaf64cd9a2477bb2215169dfcc355daaa9d8266ab4e234d89c148b6",
+    "src/ledger.mjs": "53eaa2b90201a4a06c28f437e7ae0f95d8606c220a6d6a9bf69510f3c4909bac",
+    "src/receipt.mjs": "0d645f259b2dcf8cfe07ed49e3fad3022c8478552c3d36a8db2091a791e41783",
+    "src/target.mjs": "2ed253c15c37b9d77171425a45732e980f1cafed00835582506a8652927ba9fd",
+    "test/public-slice.test.mjs": "6393c3bc53ff5ae4ac1c99c2cd5b79c2d7e0695190d9b1161cb3c89271212ad1",
+    "verify.mjs": "79ec7ada4850b8def7d29f0adbea67ff8ec32e1e4389c35928892b29476d7de3"
+  }
+}
