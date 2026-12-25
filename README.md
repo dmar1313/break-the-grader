@@ -18,6 +18,12 @@ tied to them. If the grader can be fooled, the rank is worthless and the
 money goes to the wrong people. That is why the grader itself goes out
 first, before anyone's rank or paycheck depends on it.
 
+Finding a way to get this grader to accept information it shouldn't —
+leading to a higher tier, which gets you more opportunity — is a
+vulnerability. The vulnerable system is not a web app. It is the scoring
+system. If it credits a claim without proof, rank and money go to
+somebody who didn't earn them, and everything downstream is compromised.
+
 **Try it in 30 seconds** (Node 18+, no account, no install, no network):
 
 ```sh
