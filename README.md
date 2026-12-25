@@ -10,6 +10,14 @@ open demo of that grader, published so anyone can run it locally and try to
 cheat it: if you can earn points you didn't prove, that's a bug we want to
 hear about.
 
+In short: this pre-release demo is essentially the final bug test for the
+grader that will be responsible for scoring testers and giving them their
+tier rank — and that rank will be directly tied to the amount and level of
+real-company challenges they get matched to, which will have actual money
+tied to them. If the grader can be fooled, the rank is worthless and the
+money goes to the wrong people. That is why the grader itself goes out
+first, before anyone's rank or paycheck depends on it.
+
 **Try it in 30 seconds** (Node 18+, no account, no install, no network):
 
 ```sh
