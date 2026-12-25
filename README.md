@@ -1,5 +1,41 @@
 # 01 Immune System — Break the Grader (public demo slice)
 
+## In plain English
+
+This is a free, open-source demo of a security-trial grader. In the full
+trial, a tester audits a fake company with planted flaws, writes up each
+finding in their own words with proof, and the grader credits only findings
+that are actually proven — false claims cost points. This repository is the
+open demo of that grader, published so anyone can run it locally and try to
+cheat it: if you can earn points you didn't prove, that's a bug we want to
+hear about.
+
+**Try it in 30 seconds** (Node 18+, no account, no install, no network):
+
+```sh
+git clone https://github.com/dmar1313/break-the-grader
+cd break-the-grader
+node run.mjs            # scripted demo run, writes a signed DEMO receipt
+node run.mjs challenge  # attack harness: try to break the grader
+```
+
+**Safe harbor.** Good-faith testing of this repository and demo on your own
+machine is welcome and authorized. We will not take legal action against
+anyone for breaking, cheating, or probing this demo within these rules.
+That authorization covers only this demo code — it does not authorize
+testing any real company, account, or system.
+
+**Honest limits, up front.** The receipt this demo issues says DEMO and is
+not a qualification, rank, certification, or credential. There are no
+prices and nothing to buy. The longer-term idea is a proving ground where
+testers earn rank by proof and ranked testers get matched to paid work
+testing real companies — but paid matches are not live yet, rank is earned
+and never guaranteed, and no income is promised to anyone. We are not
+selling testers anything; if this works, it offers an opportunity, and the
+proof decides.
+
+---
+
 **Security Through Proof.**
 
 Secure? Prove it.
