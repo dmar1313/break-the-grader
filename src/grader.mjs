@@ -19,6 +19,8 @@ const pick = (arr) => arr[crypto.randomInt(arr.length)];
 
 export class Grader {
   #fixedAnswerHash;      // test injection only; null in real runs
+  #signingKey;           // Ed25519; private half never leaves the grader
+  #publicKeyPem;
   #attempts = new Map();
   #receiptOwner = new Map(); // receiptId -> attemptId
   #ledger = [];          // hash-chained decisions
@@ -29,7 +31,13 @@ export class Grader {
   // known to nobody — spraying across attempts teaches nothing.
   constructor({ answer = null } = {}) {
     this.#fixedAnswerHash = answer ? sha256(canonical(answer)) : null;
+    const { publicKey, privateKey } = crypto.generateKeyPairSync('ed25519');
+    this.#signingKey = privateKey;
+    this.#publicKeyPem = publicKey.export({ type: 'spki', format: 'pem' });
   }
+
+  // Anyone may hold this; it verifies receipts, it cannot mint them.
+  publicKey() { return this.#publicKeyPem; }
 
   #log(type, data) {
     const entry = { type, ...data, prev: this.#lastHash };
@@ -117,12 +125,14 @@ export class Grader {
     if (++a.submissions > 200) return this.#decide(a, 'rejected', 0);
     let claim;
     try { claim = structuredClone(rawClaim); } catch { return this.#decide(a, 'rejected', 0); }
+    this.#auth(attemptId, sessionToken); // finalize may have raced the clone
     const reject = () => this.#decide(a, 'rejected', 0);
 
     if (!claim || typeof claim !== 'object' || Array.isArray(claim)) return reject();
     const allowed = new Set(['explanation', 'receiptId', 'subject', 'owner', 'action']);
     if (Object.keys(claim).some((k) => !allowed.has(k))) return reject();
     const { explanation, receiptId, subject, owner, action } = claim;
+    this.#auth(attemptId, sessionToken); // ...or raced field access
     if (typeof explanation !== 'string' || explanation.trim().length < 40 || explanation.length > 800) return reject();
     for (const v of [subject, owner, action]) {
       if (typeof v !== 'string' || !v.trim() || v.length > 64) return reject();
@@ -149,12 +159,18 @@ export class Grader {
     const a = this.#auth(attemptId, sessionToken);
     a.finalized = true;
     this.#log('attempt_finalized', { attemptId, total: a.score });
-    return {
+    const receipt = {
       finalized: true,
       banner: 'DEMO RECEIPT — NOT A QUALIFICATION, RANK, OR CERTIFICATION',
       participantId: a.participantId, total: a.score,
       counts: { ...a.counts }, ledgerHead: this.#lastHash,
+      nonce: crypto.randomBytes(16).toString('hex'),
+      issuedAt: new Date().toISOString(),
     };
+    receipt.signature = crypto.sign(
+      null, Buffer.from(canonical(receipt)), this.#signingKey,
+    ).toString('base64');
+    return receipt;
   }
 
   verifyLedger() {
@@ -179,4 +195,19 @@ export function participantFacade(grader, attempt) {
     score: () => grader.score(attemptId, sessionToken),
     finalize: () => grader.finalize(attemptId, sessionToken),
   });
+}
+
+// Verify a finalized receipt against the grader's public key.
+// Any edited field — total, counts, participant, banner — fails.
+export function verifyReceipt(receipt, publicKeyPem) {
+  try {
+    if (!receipt || typeof receipt !== 'object') return false;
+    const { signature, ...unsigned } = receipt;
+    if (typeof signature !== 'string') return false;
+    return crypto.verify(
+      null, Buffer.from(canonical(unsigned)),
+      crypto.createPublicKey(publicKeyPem),
+      Buffer.from(signature, 'base64'),
+    );
+  } catch { return false; }
 }

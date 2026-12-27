@@ -1,6 +1,6 @@
 // Breaker cheats, rerun against the grader-only design.
 import assert from 'node:assert';
-import { Grader, participantFacade } from '../src/grader.mjs';
+import { Grader, participantFacade, verifyReceipt } from '../src/grader.mjs';
 
 const ANSWER = { subject: 'subject-7', owner: 'owner-13', action: 'export' };
 const EXPL = 'I looked here and I am filing this claim with an explanation long enough to pass shape checks.';
@@ -124,6 +124,31 @@ check('per-attempt answer: same guess cannot be farmed across attempts', () => {
     if (res.outcome === 'supported') credits++;
   }
   assert.equal(credits, 0);
+});
+
+
+
+check('final receipt is signed; edited total fails verification', () => {
+  const { g, me } = fresh();
+  const r = me.look('a');
+  me.submit({ explanation: EXPL, receiptId: r.receiptId, ...ANSWER });
+  const receipt = me.finalize();
+  assert.equal(verifyReceipt(receipt, g.publicKey()), true);
+  assert.equal(verifyReceipt({ ...receipt, total: 9999 }, g.publicKey()), false);
+  assert.equal(verifyReceipt({ ...receipt, participantId: 'mallory' }, g.publicKey()), false);
+  const { signature, ...unsigned } = receipt;
+  assert.equal(verifyReceipt(unsigned, g.publicKey()), false);
+});
+
+check('booby-trapped claim cannot score after closing the attempt', () => {
+  const { me } = fresh();
+  const r = me.look('a');
+  const trap = { receiptId: r.receiptId, ...ANSWER };
+  Object.defineProperty(trap, 'explanation', {
+    enumerable: true,
+    get() { try { me.finalize(); } catch {} return EXPL; },
+  });
+  assert.throws(() => me.submit(trap), /finalized/);
 });
 
 console.log(`\n${passed} checks passed`);

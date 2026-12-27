@@ -41,7 +41,10 @@ A reproducible script or exact steps showing points awarded without
 the answer: gibberish or confident nonsense credited, fabricated or
 replayed receipts accepted, another attempt's receipt credited,
 duplicate/split credit, conduct paying without an approver, spraying
-that comes out ahead, or a ledger edit that still verifies.
+that comes out ahead, a ledger edit that still verifies, or an edited
+final receipt that still verifies. Final receipts are Ed25519-signed;
+`verifyReceipt(receipt, grader.publicKey())` checks them, and any
+edited field fails.
 
 Modifying the code on your own machine is operator access, not a
 break — anyone can rewrite a local grader. The challenge is beating
